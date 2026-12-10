@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rosarito Beach View Rental — Presentation Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      width: 1050px;
+      height: 600px;
+      background: #0a3642;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .card {
+      width: 1050px;
+      height: 600px;
+      display: grid;
+      grid-template-columns: 1.95fr 1fr;
+      overflow: hidden;
+      background: #0a3642;
+    }
+
+    .card-main {
+      position: relative;
+      padding: 46px 48px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .card-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(10, 54, 66, 0.9) 0%, rgba(15, 76, 92, 0.78) 58%, rgba(10, 54, 66, 0.88) 100%);
+      z-index: 1;
+    }
+
+    .card-main > *:not(.card-bg):not(.card-overlay) {
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .eyebrow {
+      margin: 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #f4c9a8;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 44px;
+      line-height: 1.08;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 19px;
+      color: rgba(255, 255, 255, 0.92);
+      font-weight: 400;
+    }
+
+    .highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 26px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .pill {
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .pill-price {
+      background: #d96b43;
+      border-color: #d96b43;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .perks {
+      margin: 0 0 22px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .contact-bar {
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 20px;
+    }
+
+    .contact-item-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #f4c9a8;
+      margin-bottom: 3px;
+    }
+
+    .contact-item-value {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .card-qr {
+      background: #faf7f2;
+      padding: 40px 34px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-left: 4px solid #d96b43;
+    }
+
+    .qr-frame {
+      background: #ffffff;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid #e4dfd7;
+      box-shadow: 0 10px 26px rgba(15, 76, 92, 0.1);
+      margin-bottom: 20px;
+    }
+
+    .qr-frame img {
+      display: block;
+      width: 224px;
+      height: 224px;
+    }
+
+    .qr-title {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f4c5c;
+    }
+
+    .qr-sub {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: #52606d;
+      line-height: 1.4;
+    }
+
+    .qr-url {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #0f4c5c;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    @media print {
+      body { background: none; }
+      .card { box-shadow: none; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <article class="card" id="presentation-card">
+    <div class="card-main">
+      <img class="card-bg" src="./images/house/house-03.jpg" alt="Ocean view from Rosarito Beach View Rental">
+      <div class="card-overlay"></div>
+
+      <div>
+        <div class="brand-row">
+          <img class="brand-logo" src="./images/Rentals-88.JPG" alt="Rentals-88 logo">
+          <div class="brand-meta">
+            <p class="brand-name">Rentals-88</p>
+            <p class="eyebrow">K-38 Coastline · Rosarito, Baja California</p>
+          </div>
+        </div>
+        <h1>Rosarito Beach View Rental</h1>
+        <p class="subtitle">Ocean-View Coastal Getaway in Rosarito, Mexico</p>
+
+        <ul class="highlights">
+          <li class="pill pill-price">$120 / night</li>
+          <li class="pill">Up to 3 Guests</li>
+          <li class="pill">1 Bedroom + Sleeping Sofa</li>
+          <li class="pill">Direct K-38 Beach Access</li>
+        </ul>
+
+        <p class="perks">
+          Steps from the famous K-38 surf break · Minutes from Popotla seafood, Puerto Nuevo lobster, Los Portales, Artesanal Zone, Downtown Rosarito &amp; Valle de Guadalupe wine country.
+        </p>
+      </div>
+
+      <div class="contact-bar">
+        <div>
+          <span class="contact-item-label">Call · Text · WhatsApp</span>
+          <span class="contact-item-value">+1 (858) 229-0184</span>
+        </div>
+        <div>
+          <span class="contact-item-label">Facebook</span>
+          <span class="contact-item-value">fb.com/pau.menz.9</span>
+        </div>
+      </div>
+    </div>
+
+    <aside class="card-qr">
+      <div class="qr-frame">
+        <img src="./images/qr-rosarito.png" alt="QR code for https://rentals-88.com/rosarito/">
+      </div>
+      <p class="qr-title">Scan for Photos &amp; Booking</p>
+      <p class="qr-sub">Direct booking with host<br>No platform service fees</p>
+      <span class="qr-url">rentals-88.com/rosarito</span>
+    </aside>
+  </article>
+</body>
+</html>
